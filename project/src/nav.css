@@ -1,0 +1,9 @@
+@media (max-width: 860px) {
+  .nav-links-desktop { display: none !important; }
+  nav .btn-primary { display: none; }
+  .nav-burger { display: block !important; }
+}
+@media (min-width: 861px) {
+  .nav-burger { display: none !important; }
+}
+.nav-link:hover { color: var(--text) !important; background: var(--surface); }
