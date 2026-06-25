@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowUpRight, FiExternalLink, FiCheck } from 'react-icons/fi';
 
 const projects = [
   {
@@ -28,6 +28,22 @@ const projects = [
   },
 ];
 
+const featured = {
+  title: 'School Result Management System',
+  desc: 'A professional school result management tool that calculates marks, percentage, grades, and generates printable report cards.',
+  features: [
+    'Student Information',
+    'Parent Information',
+    'Grade Calculation',
+    'Percentage Calculation',
+    'PDF Report Card',
+    'Print Result',
+  ],
+  tags: ['Education', 'Result System', 'PDF', 'Print'],
+  gradient: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+  demo: 'https://result-generator-ten.vercel.app/',
+};
+
 const card = {
   hidden: { opacity: 0, y: 40 },
   show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.6, delay: i * 0.1, ease: [0.2, 0.8, 0.2, 1] as any } }),
@@ -45,7 +61,89 @@ export default function Projects() {
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24, marginTop: 56 }}>
+        {/* Featured project */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+          className="glass interactive"
+          style={{
+            borderRadius: 26,
+            overflow: 'hidden',
+            display: 'grid',
+            gridTemplateColumns: '1.1fr 1fr',
+            marginTop: 56,
+            position: 'relative',
+          }}
+        >
+          {/* Visual side */}
+          <div style={{
+            background: featured.gradient,
+            position: 'relative',
+            overflow: 'hidden',
+            display: 'grid',
+            placeItems: 'center',
+            minHeight: 320,
+          }}>
+            <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 60%)' }} />
+            <motion.div
+              animate={{ scale: [1, 1.08, 1], rotate: [0, 4, 0] }}
+              transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
+              style={{ width: 88, height: 88, borderRadius: 22, background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.3)', display: 'grid', placeItems: 'center', color: '#fff', fontSize: '2rem', fontWeight: 700, fontFamily: 'Sora, sans-serif' }}
+            >
+              SR
+            </motion.div>
+            <span style={{ position: 'absolute', bottom: 16, left: 18, fontSize: '0.7rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.85)' }}>
+              Featured Project
+            </span>
+          </div>
+
+          {/* Content side */}
+          <div style={{ padding: '36px 36px 32px', display: 'flex', flexDirection: 'column' }}>
+            <h3 style={{ fontSize: '1.45rem', fontFamily: 'Sora, sans-serif' }}>{featured.title}</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginTop: 12, lineHeight: 1.6 }}>{featured.desc}</p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 18px', marginTop: 20 }}>
+              {featured.features.map((f, i) => (
+                <motion.div
+                  key={f}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.06, duration: 0.4 }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: 'var(--text-muted)' }}
+                >
+                  <span style={{ width: 18, height: 18, borderRadius: '50%', background: 'rgba(139,92,246,0.15)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                    <FiCheck size={11} style={{ color: 'var(--accent-bright)' }} />
+                  </span>
+                  {f}
+                </motion.div>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 22 }}>
+              {featured.tags.map(t => (
+                <span key={t} style={{ fontSize: '0.72rem', padding: '4px 10px', borderRadius: 999, background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}>{t}</span>
+              ))}
+            </div>
+
+            <motion.a
+              href={featured.demo}
+              target="_blank"
+              rel="noreferrer"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="btn btn-primary"
+              style={{ marginTop: 26, padding: '13px 22px', fontSize: '0.9rem', alignSelf: 'flex-start' }}
+            >
+              View Live Demo <FiExternalLink />
+            </motion.a>
+          </div>
+        </motion.div>
+
+        {/* Other projects grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24, marginTop: 24 }}>
           {projects.map((p, i) => (
             <motion.article
               key={p.title}
@@ -96,6 +194,14 @@ export default function Projects() {
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          #projects .glass[style*="grid-template-columns: 1.1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }
